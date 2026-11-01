@@ -21,6 +21,7 @@ It holds only the starting point; you build the rest live, following
 | `tests/conftest.py`, `tests/test_smoke.py`, `tests/test_sensor.py` | Lab 4.3 | Starts the simulated board and tests normal and error replies |
 | `crash_logs/` | Lab 4.3 | Sample crash log, matching map file and reviewed explanation |
 | `tools/find_symbol.py` | Lab 4.3 | Turns a crash address into a function or variable name |
+| `tools/explain_crash.py` | Lab 4.3, optional API route | Sends a crash log to the OpenAI Responses API |
 | `AGENTS.md` | All | Project rules Codex and Copilot read |
 
 These implementation files are included here as completed lab examples. The
@@ -35,4 +36,17 @@ pip install -r requirements.txt
 pytest -q
 ```
 
-Expected: `1 passed`. All values in this kit are examples, not from a real part.
+Expected: all tests pass. All values in this kit are examples, not from a real part.
+
+## Optional API crash explanation
+
+Install the optional dependency, then set `OPENAI_API_KEY` and `OPENAI_MODEL`
+without putting the key in source control:
+
+```bash
+pip install -r requirements-optional.txt
+python tools/explain_crash.py crash_logs/hardfault_01.txt
+```
+
+Only send logs that your organization permits sharing with an external API.
+The offline explanation is in `crash_logs/hardfault_explanation.md`.
