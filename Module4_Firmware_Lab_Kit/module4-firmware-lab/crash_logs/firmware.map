@@ -1,0 +1,51 @@
+Memory Configuration
+
+Name             Origin             Length             Attributes
+FLASH            0x08000000         0x00080000         xr
+RAM              0x20000000         0x00020000         xrw
+*default*        0x00000000         0xffffffff
+
+Linker script and memory map
+
+ .isr_vector    0x08000000      0x188
+                0x08000000                g_pfnVectors
+
+ .text.Reset_Handler
+                0x08000188       0x50 build/startup.o
+                0x08000188                Reset_Handler
+ .text.HardFault_Handler
+                0x080001d8       0x40 build/fault_handler.o
+                0x080001d8                HardFault_Handler
+ .text.tmp_sensor_init
+                0x08001800       0x5c build/tmp_sensor.o
+                0x08001800                tmp_sensor_init
+ .text.tmp_sensor_read_celsius
+                0x0800185c       0xa4 build/tmp_sensor.o
+                0x0800185c                tmp_sensor_read_celsius
+ .text.log_init
+                0x080019f0       0x20 build/log_buffer.o
+                0x080019f0                log_init
+ .text.log_append
+                0x08001a10       0x48 build/log_buffer.o
+                0x08001a10                log_append
+ .text.format_reading
+                0x08001a58       0x38 build/main.o
+                0x08001a58                format_reading
+ .text.main_loop
+                0x08001b20       0x64 build/main.o
+                0x08001b20                main_loop
+ .text.main     0x08001b84       0x2c build/main.o
+                0x08001b84                main
+
+ .data.g_sample_period_ms
+                0x20000000        0x4 build/main.o
+                0x20000000                g_sample_period_ms
+ .bss.g_last_reading
+                0x20000004        0x4 build/main.o
+                0x20000004                g_last_reading
+ .bss.g_log_len
+                0x20000008        0x4 build/log_buffer.o
+                0x20000008                g_log_len
+ .bss.g_log_buf
+                0x2001ff00      0x100 build/log_buffer.o
+                0x2001ff00                g_log_buf

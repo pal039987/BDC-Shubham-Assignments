@@ -1,0 +1,4 @@
+name,offset,bits,access
+CTRL,0x00,0-7,RW
+STATUS,0x04,0-3,R
+DATA,0x10,0-15,R

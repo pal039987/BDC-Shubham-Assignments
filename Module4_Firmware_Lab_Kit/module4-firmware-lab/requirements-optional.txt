@@ -1,0 +1,2 @@
+# Only needed for the optional OpenAI API steps (Lab 4.1 option B, Lab 4.3 Part B option A).
+openai>=1.40

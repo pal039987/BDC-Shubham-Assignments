@@ -1,0 +1,24 @@
+=== HardFault captured by fault handler ===
+Device:   TMPX-1 sensor node (Cortex-M4)
+Firmware: tmp-sensor-node v0.3.1, build 2026-10-12
+Uptime:   00:41:07.218
+
+Stacked registers
+  R0   = 0x20020000
+  R1   = 0x00000041
+  R2   = 0x00000100
+  R3   = 0x2001FF00
+  R12  = 0x00000000
+  LR   = 0x08001B5D
+  PC   = 0x08001A3C
+  xPSR = 0x21000000
+
+Fault status registers
+  CFSR = 0x00008200
+  HFSR = 0x40000000
+  BFAR = 0x20020000
+
+Last log lines before the fault
+  [00:41:07.201] temp=23.50C status=OK
+  [00:41:07.209] temp=23.50C status=OK
+  [00:41:07.217] log buffer: 256 of 256 bytes used
