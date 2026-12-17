@@ -1,0 +1,50 @@
+# Backend API
+fastapi
+uvicorn[standard]
+python-multipart
+
+# AI and RAG Framework
+langchain>=1.0.0
+langchain-core
+langgraph
+langchain-google-genai
+langchain-chroma
+
+# Vector Database
+chromadb
+
+# Gemini Embeddings and LLM
+google-genai
+
+# Web Search
+langchain-tavily
+tavily-python
+
+# Document Processing
+pypdf
+docx2txt
+beautifulsoup4
+python-pptx
+openpyxl
+xlrd
+pymupdf
+Pillow
+
+# HTTP Requests
+httpx
+requests
+
+# Environment Configuration
+python-dotenv
+pydantic-settings
+
+# Database
+aiosqlite
+sqlalchemy
+
+# Streaming Responses
+sse-starlette
+
+# Utilities
+tenacity
+langchain-text-splitters

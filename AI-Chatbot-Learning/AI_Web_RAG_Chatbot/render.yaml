@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: ai-web-rag-backend
+    runtime: docker
+    plan: free
+    rootDir: AI-Chatbot-Learning/AI_Web_RAG_Chatbot/backend
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    envVars:
+      - key: PORT
+        value: 8001
+      - key: GOOGLE_API_KEY
+        sync: false
+      - key: TAVILY_API_KEY
+        sync: false
